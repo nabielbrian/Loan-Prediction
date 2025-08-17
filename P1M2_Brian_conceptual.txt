@@ -1,0 +1,43 @@
+1. Jelaskan latar belakang adanya bagging dan cara kerja bagging !
+    - Latar belakang:
+        - Bagging (Bootstrap Aggregating) muncul sebagai solusi untuk mengurangi variance dan mengatasi 
+        overfitting pada model dengan varian tinggi seperti decision tree. Model seperti ini sangat sensitif 
+        terhadap perubahan data, sehingga hasil prediksinya dapat berfluktuasi besar.
+
+    - Cara kerja:
+        1. Data latih di-bootstrap (diambil secara acak dengan pengembalian) 
+           untuk membentuk beberapa subset.
+        2. Setiap subset digunakan untuk melatih model yang sama namun independen 
+           satu sama lain.
+        3. Hasil prediksi model digabungkan (voting untuk klasifikasi atau rata-rata untuk regresi) untuk 
+           menghasilkan prediksi akhir.
+        Dengan menggabungkan banyak model, variance berkurang dan hasil menjadi lebih stabil.   
+
+2. Jelaskan perbedaan cara kerja algoritma Random Forest dengan algoritma boosting yang Anda pilih !
+    - Random Forest (bagging):
+        - Menggabungkan banyak decision tree yang dilatih secara paralel.
+        - Setiap pohon dibangun dari subset data acak dan subset fitur acak.
+        - Hasil akhir diperoleh melalui majority voting atau rata-rata.
+        - Fokus pada mengurangi variance model tanpa terlalu banyak mengubah bias.
+        - Pohon tidak saling mempengaruhi, sehingga pelatihan bisa paralel dan cepat.
+
+    - Boosting (Gradient Boosting):
+        - Melatih pohon secara berurutan, di mana setiap pohon baru berusaha memperbaiki kesalahan pohon sebelumnya.
+        - Memberikan bobot lebih pada data yang salah diprediksi sebelumnya.
+        - Mengurangi bias dan variance sekaligus, sehingga bisa menghasilkan akurasi tinggi.
+        - Lebih rentan overfitting jika jumlah pohon terlalu banyak atau parameter tidak diatur dengan baik.
+
+3. Jelaskan apa yang dimaksud dengan Cross Validation !
+    - Definisi:
+    Cross Validation adalah metode evaluasi yang membagi data menjadi beberapa bagian (fold) untuk 
+    mendapatkan estimasi kinerja model yang lebih konsisten.
+    - Proses (k-fold):
+        1. Data dibagi menjadi k fold dengan ukuran sama.
+        2. Model dilatih pada k-1 fold dan diuji pada fold sisanya.
+        3. Ulangi hingga setiap fold menjadi data uji sekali.
+        4. Rata-rata hasil evaluasi menjadi skor akhir.
+    - Manfaat: Mengurangi risiko bias evaluasi, memanfaatkan seluruh data secara optimal untuk pelatihan dan pengujian, serta membantu pemilihan model/parameter terbaik.
+
+
+
+

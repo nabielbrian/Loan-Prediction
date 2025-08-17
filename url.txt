@@ -1,0 +1,2 @@
+- Dataset = https://www.kaggle.com/datasets/architsharma01/loan-approval-prediction-dataset
+- Deploy = https://loanpredictrepository-uclkdqqfz77bjdbbz6qewr.streamlit.app/ 
